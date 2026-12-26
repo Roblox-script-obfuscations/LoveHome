@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "LOVE Home",
+  "version": "1.0.0",
+  "description": "Mac風のiOS26 Liquid Glassデザインの新しいタブ。音楽プレイヤー、予定表、お気に入りDockを備えています。",
+  "icons": {
+    "16": "site-icon.png",
+    "32": "site-icon.png",
+    "48": "site-icon.png",
+    "128": "site-icon.png"
+  },
+  "permissions": [
+    "storage",
+    "activeTab",
+    "declarativeNetRequest",
+    "identity"
+  ],
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*",
+    "https://openrouter.ai/*",
+    "https://geocoding-api.open-meteo.com/*",
+    "https://api.open-meteo.com/*",
+    "https://lrclib.net/*",
+    "https://music.youtube.com/*",
+    "https://mail.google.com/*",
+    "https://gmail.googleapis.com/*",
+    "https://accounts.google.com/*"
+  ],
+  "optional_permissions": [
+    "scripting",
+    "downloads",
+    "browsingData",
+    "history"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*",
+    "https://open.spotify.com/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' https://mail.google.com https://gmail.googleapis.com https://www.googleapis.com https://music.youtube.com https://generativelanguage.googleapis.com https://openrouter.ai https://geocoding-api.open-meteo.com https://api.open-meteo.com https://lrclib.net https://api.lyrics.ovh; img-src 'self' blob: data: https: https://www.google.com https://*.gstatic.com https://i.scdn.co https://mosaic.scdn.co https://i.ytimg.com https://*.googleusercontent.com https://yt3.ggpht.com; media-src 'self' blob: https:;"
+  },
+  "chrome_url_overrides": {
+    "newtab": "index.html"
+  },
+  "action": {
+    "default_title": "LOVE Home",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "site-icon.png",
+      "32": "site-icon.png"
+    }
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ytm_headers",
+        "enabled": true,
+        "path": "ytm-rules.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LOVE Home</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <header class="p-head">
+        <img id="pIcon" src="site-icon.png" alt="">
+        <strong id="pTitle">LOVE Home</strong>
+        <button id="pSettingsBtn" class="p-gear" type="button" aria-label="設定" aria-pressed="false" title="設定"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm0 6a2 2 0 1 1 0-4 2 2 0 0 1 0 4Z"/><path d="m21.3 13.9-1.6-1.2a8 8 0 0 0 0-1.4l1.6-1.2a1 1 0 0 0 .25-1.3l-1.5-2.6a1 1 0 0 0-1.2-.44l-1.9.76a8 8 0 0 0-1.2-.7l-.3-2a1 1 0 0 0-1-.85h-3a1 1 0 0 0-1 .85l-.3 2a8 8 0 0 0-1.2.7l-1.9-.76a1 1 0 0 0-1.2.44l-1.5 2.6a1 1 0 0 0 .25 1.3l1.6 1.2a8 8 0 0 0 0 1.4l-1.6 1.2a1 1 0 0 0-.25 1.3l1.5 2.6a1 1 0 0 0 1.2.44l1.9-.76c.38.27.78.5 1.2.7l.3 2a1 1 0 0 0 1 .85h3a1 1 0 0 0 1-.85l.3-2c.42-.2.82-.43 1.2-.7l1.9.76a1 1 0 0 0 1.2-.44l1.5-2.6a1 1 0 0 0-.25-1.3ZM18.9 17.4l-2.1-.84a6 6 0 0 1-2.2 1.28L14.3 20h-2.6l-.3-2.16a6 6 0 0 1-2.2-1.28l-2.1.84-1.3-2.2 1.8-1.4a6 6 0 0 1 0-2.56L5.8 9.8l1.3-2.2 2.1.84a6 6 0 0 1 2.2-1.28L11.7 4h2.6l.3 2.16a6 6 0 0 1 2.2 1.28l2.1-.84 1.3 2.2-1.8 1.4a6 6 0 0 1 0 2.56l1.8 1.4Z"/></svg></button>
+        <button id="pOpenHome" class="p-link" type="button">ホームを開く ↗</button>
+    </header>
+
+    <div id="pMain">
+    <form id="pSearch" class="p-search" role="search">
+        <select id="pEngine" aria-label="検索エンジン"></select>
+        <input id="pQuery" type="search" placeholder="サイトを検索" autocomplete="off" aria-label="サイトを検索">
+        <button type="submit" aria-label="検索">⌕</button>
+    </form>
+
+    <section class="p-site" aria-label="いま開いているサイト">
+        <img id="pSiteIcon" alt="" hidden>
+        <div class="p-site-text"><strong id="pSiteTitle">このサイト</strong><span id="pSiteHost"></span></div>
+    </section>
+    <button id="pAddFav" class="p-primary" type="button">＋ このサイトをお気に入りに追加</button>
+    <p id="pMsg" class="p-msg" role="status"></p>
+
+    <section class="p-favs" aria-label="お気に入り">
+        <h2>お気に入り</h2>
+        <div id="pFavList" class="p-fav-list"></div>
+    </section>
+    </div>
+
+    <section id="pSettings" class="p-settings" aria-label="設定" hidden>
+        <h2>設定</h2>
+        <div class="p-row"><span>ホームの音量 <output id="pVolOut">60%</output></span><div class="p-vol"><button id="pMute" type="button" aria-label="ミュート" title="ミュート"></button><input id="pVol" type="range" min="0" max="100" step="1" value="60" aria-label="ホームの音量"></div></div>
+        <div class="p-row"><span>音楽（音声のURL）</span><div class="p-url"><input id="pAudio" type="url" placeholder="https://…/music.mp3" spellcheck="false" aria-label="音声のURL"><button id="pAudioSet" type="button">流す</button><button id="pAudioClear" type="button" hidden>止める</button></div></div>
+        <div class="p-row"><span>テーマ</span><div class="p-themes" id="pThemes" role="group" aria-label="テーマ"><button type="button" data-ui="glass">デフォルト</button><button type="button" data-ui="monoblack">ダーク</button><button type="button" data-ui="monowhite">クリア</button></div></div>
+        <button id="pOpenAll" class="p-primary" type="button">ホームで、すべての設定を開く ↗</button>
+        <p id="pSetMsg" class="p-msg" role="status"></p>
+    </section>
+    <script src="i18n-en.js"></script>
+    <script src="i18n.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>
